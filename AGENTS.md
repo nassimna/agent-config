@@ -73,9 +73,17 @@ every agent tool; use the current tool's actual capabilities.
   (T3 Code). Before handoff, also on failure, stop task servers and confirm
   their ports are free. Leave one running only when I ask for a preview, with
   its URL and stop command. Apply the same limits to commands you recommend.
+- Before handoff, including after failure, save the evidence needed for review.
+  Once no process or ongoing task needs them, remove reproducible temporary
+  files you created, including build intermediates and disposable installs.
+  Preserve unpublished work, shared caches, and reusable models. Report the
+  path and reason for any large temporary folder you leave behind.
 - Reuse matching dependency installs and caches. Don't run duplicate dev stacks
   or heavy repo-wide commands in parallel; check memory first. Keep worktrees,
   installs, and build outputs off `/tmp` and other RAM-backed storage.
+- On this workstation, save finished recordings and large exports under
+  `/run/media/nassimna/1TB-HDD/t3-artifacts/<project-or-task>/` when the HDD
+  is mounted, unless the task specifies a destination.
 - Give each shared resource and each install, build, or deploy schedule one
   owner. `developer-workflow`'s environment gate has the detailed steps.
 
