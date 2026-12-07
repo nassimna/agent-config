@@ -78,9 +78,14 @@ owner waits as a draft PR, recorded in `lanes.md`, and goes into the report.
 <!-- if: lane:deps -->
   - `deps`: {{DEP_BOT}} updates.
 <!-- end: lane:deps -->
-- Shared machine: at most one running delegate per lane. Every delegate runs
-  the repo checks, each as `flock {{LOCK}} <command>`:
-  {{CHECKS}}.
+- Shared machine: at most one running delegate per lane and at most 2
+  running delegates in all. When more lanes are ready, start the one closest
+  to a merge first: a review round, then an implementer, then a finder.
+  Every delegate runs the repo checks, each as `flock {{LOCK}} <command>`:
+  {{CHECKS}}. Tests: only the test files that cover the changed code, as
+  {{FOCUSED_TESTS}}; never the full test suite. Each delegate uses one
+  `agent-browser` session and closes it (`agent-browser close`) as soon as
+  its journey is done.
   Before starting the local app it checks `free -g` and waits while less than
   {{MEM_GB}} GB is available. It stops every server it starts and confirms the
   port is free.
@@ -509,8 +514,8 @@ this flow made.
    `includeSubagents: true`, `parentThreadId` this thread). For each one that
    isn't running and isn't in `lanes.md`, run the "after using a delegate's
    result" steps above. Then `git worktree prune`.
-3. Memory: stop processes (dev servers, browsers) whose command line contains
-   a checkout path from step 2. If less than {{MEM_GB}} GB is free with no
+3. Memory: stop processes (dev servers, browsers) whose command line or
+   working directory is under a checkout path from step 2. If less than {{MEM_GB}} GB is free with no
    delegate running, report the largest processes; stop nothing else.
 4. Branches and artifacts: run the "after a PR is merged or closed" steps for
    every PR of this flow merged or closed since the last cleanup, and delete
