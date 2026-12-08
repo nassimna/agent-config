@@ -27,6 +27,7 @@ Keep a block when its condition holds; otherwise delete it with its markers.
 | `staging` | A shared deployed environment can serve a PR's build without merging it (preview URLs, a version at 0% of traffic), and the owner wants performance PRs measured there (question 10). |
 | `staging-window` | `staging`, and the PR's build lives inside the one deployment that a merge into `TARGET` replaces. |
 | `staging-login` | `staging`, and the measured journeys need sign-in. |
+| `waiting-label` | The owner wants a label on PRs that wait for them (question 13). |
 
 ## Slots
 
@@ -43,6 +44,8 @@ branch ahead of `origin` holds unpushed work: report it as a blocker.
 - `RELEASE_CHECK` (with `target-prod`): a script you write under `<STATE>/bin/` and test before launch. It exits 0 only inside the owner's window (question 12) and when the repo's own release rules allow it, such as no live event. Otherwise it prints why, and it fails closed when it can't check. Example: `~/.local/state/rize-automation/bin/release-window`.
 - `MERGE_METHOD`: `gh api repos/<repo> --jq '.allow_merge_commit,.allow_squash_merge,.allow_rebase_merge'`; prefer `merge`.
 - `TITLE_STYLE`: "Conventional Commit" when `git log --oneline -30 origin/<TARGET>` uses it, else "short imperative".
+- `PR_LABELS`: "no labels", or with labels (question 13) "with the lane's label (`<label>` for <lane>, …); use no other labels". Create missing labels with `gh label create` before launch, with neutral descriptions that never mention agents or automation, and label the flow's open PRs. `WAITING_LABEL` (with `waiting-label`): its name.
+- `OPEN_PR_LIMIT`: question 14.
 - `PROD_GATE_EXCEPTION`: with `deps-to-prod`, ", or it is a {{DEP_BOT}} PR that Dependency updates has cleared for `{{PROD}}`"; otherwise empty.
 
 Coordinator:
@@ -136,3 +139,5 @@ discovered.
 10. Staging (only when discovery finds a deployed environment that can serve a PR's build without merging): measure every performance PR there before it merges?
 11. Production access (only when the owner offers credentials or discovery finds them): "none" first, then read-only logs and metrics through a read-only account. Say that delegates run unattended and merge on their own, so a console, root, `terraform apply` or deploy access lets one bad step take production down.
 12. Release window (only with `target-prod`): which hours may it merge, and how does it know the repo's own release rules allow it (live events, traffic peaks)?
+13. Labels: none, or a label per lane (reuse the repo's own, such as `bug`) plus one on PRs waiting for the owner, with names the owner picks?
+14. Open PR limit: how many of the flow's PRs may be open at once, so they merge before they pile up and conflict? Recommend about one day's merges (one release window with `target-prod`), 6 when unknown.

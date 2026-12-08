@@ -92,7 +92,7 @@ owner waits as a draft PR, recorded in `lanes.md`, and goes into the report.
 - Branches: `fix/<short-slug>` (bugs), `perf/<short-slug>` (performance),
   `refactor/<short-slug>` (guardrails) or `deps/<package>-<version>` (deps),
   from the latest `origin/{{TARGET}}`. PRs: base `{{TARGET}}`, opened as
-  draft, no labels, {{TITLE_STYLE}} title. Link each PR to the coordinator
+  draft, {{PR_LABELS}}, {{TITLE_STYLE}} title. Link each PR to the coordinator
   thread. `lanes.md` and the ledgers record every PR number and branch this
   flow owns; that record, not names or labels, says which PRs are yours.
 - Everything on GitHub reads as {{OWNER}}'s own work. Commits, PR titles and
@@ -146,8 +146,11 @@ for another.
 
 ### Pick
 
-- If the lane has 5 open PRs waiting for the owner, pick only items expected to
-  pass the safe rule; if there are none, the lane is idle.
+- Open PR limit: at most {{OPEN_PR_LIMIT}} open PRs from this flow at once,
+  counting drafts, ready PRs and PRs waiting for the owner. At the limit,
+  start no implementer for a new item: the lane is idle with "PR limit" until
+  merges or the owner bring the count below it. Fixes, review rounds and
+  merges of open PRs, and finders, continue.
 - Take the top backlog item whose files no open PR of this flow and no other
   lane's current item touch.
 - Backlog empty, or every item blocked: if `origin/{{TARGET}}` equals the
@@ -263,6 +266,12 @@ Record `auto-merge: yes|no — <reason>` for the PR in `lanes.md`.
 - Safe: mark the PR ready and send it through the merge gate.
 - Not safe: leave it as a draft, record `waiting for owner: <reason>` in
   `lanes.md`, and report it.
+<!-- if: waiting-label -->
+
+Every PR waiting for the owner, for any reason, carries the
+`{{WAITING_LABEL}}` label; remove the label when the PR gets
+`auto-merge: yes` again.
+<!-- end: waiting-label -->
 <!-- if: lane:performance -->
 
 The owner accepts any progress and rejects only a slowdown. A `performance`
@@ -460,6 +469,7 @@ with `last-report.md`, then update that file.
   deploy runs, staging windows that failed to open or close, verdicts that stopped covering the
   code, leftover servers, checkouts or ports, and
   any lane that sat idle while it had work it could do.
+- Open PRs from this flow, out of the limit of {{OPEN_PR_LIMIT}}.
 - Backlog size per lane.
 - What was cleaned up and what wasn't verified.
 
