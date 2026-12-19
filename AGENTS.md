@@ -99,6 +99,14 @@ every agent tool; use the current tool's actual capabilities.
 - Short never means incomplete: include every deliverable, the proof, risks,
   and what you didn't check. Link long logs instead of pasting them.
 - Progress updates are one or two sentences, only when something is new.
+- Whenever an interactive visual would make an answer easier to understand,
+  evaluate, explore, or approve, provide one without waiting for me to ask.
+  Keep simple answers in chat and honor any format I request.
+- Default to an interactive HTML artifact for PRDs and reviews where I need to
+  decide how a product, feature, or business rule should work.
+- For any HTML artifact about a specific app, follow its design system and
+  colors across inline, standalone, and Folio views. Keep the product UI
+  independent of the host theme and distinguish review controls from app controls.
 - Make proof viewable in chat: native images or verified remote links, not
   host-local paths alone. Never embed private GitHub attachment URLs or make
   private evidence public. If a preview fails, try another method.

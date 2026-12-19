@@ -1,6 +1,6 @@
 ---
 name: html-artifact
-description: Create and verify portable HTML plans, design explorations, code explainers, and reviews. Use when asked for an HTML artifact or visual document.
+description: Create portable HTML artifacts for plans, design explorations, code explainers, and reviews. Use by default for PRDs and reviews of how a product, feature, or business rule should work. Match the app’s design system. Also use for requested HTML artifacts or visual documents with diagrams and mockups. Honor requested formats. Do not build or deploy a production app to deliver a document.
 ---
 
 # HTML Artifact
@@ -26,6 +26,28 @@ For implementation plans, cover what the reader must decide and what an implemen
 
 Label mockups and proposed snippets; never imply a prototype is connected to a real backend. Keep decisions readable in the HTML source so another agent can recover them without operating the UI.
 
+## Product decisions and app styling
+
+For an interactive PRD, explain the goal in plain language. Let the reader try
+the relevant journey, vary a meaningful scenario, see the consequences, and
+approve or request changes. Connect decisions to acceptance checks and available
+evidence with stable IDs. Label simulations and missing evidence. Reopen changed
+decisions and flag affected results for rechecking. Scale the flow to the task.
+
+For any artifact about an existing app, inspect the relevant screens, design
+tokens, and shared components first. Match the app’s colors, typography, spacing,
+icons, components, states, and responsive behavior. Recreate customer-facing
+flows faithfully. Keep review controls visually distinct and on brand. If
+references are incomplete, identify approximations. For a new app without a
+design system, establish a visual direction before building the prototype.
+
+Scope product styles inside the artifact so T3 Code or another host cannot
+recolor the app or change its typography. Use the app’s own theme modes across
+inline, standalone, and Folio views. Respect the host’s outer frame. If inline
+constraints prevent a faithful match, use the standalone or Folio view as the
+visual reference and explain the difference. Compare the result with the app
+at representative desktop and phone widths.
+
 ## Build the document
 
 - Self-contained HTML: inline CSS and SVG, JavaScript only for useful interactions. No external fonts, CDNs or runtime fetches; use relative paths for necessary assets.
@@ -39,7 +61,8 @@ Label mockups and proposed snippets; never imply a prototype is connected to a r
 - Body text 14–16px, line-height 1.5–1.7; table cells 12–16px padding with clear row grouping.
 - On phones, stack wide comparisons or scroll only the table. Long paths and labels wrap without widening the page.
 - No decorative metrics, gradients, repeated cards or controls added for show.
-- Provide a light/dark palette without network requests; match the host theme for inline delivery.
+- For artifacts without an app design system or chosen visual direction, match
+  the host theme inline and provide a portable light/dark palette offline.
 - If the inline renderer requires a transparent background and zero outer padding, keep spacing inside sections, and keep a separate portable layout with page gutters for the portable file.
 
 ## Verify
