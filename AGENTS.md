@@ -15,6 +15,14 @@ capabilities and environment.
   changes. For implementation, make the smallest complete change and verify it.
 - Commit, push, merge, deploy, or change external data only when I ask, apart
   from task-owned local validation setup and cleanup allowed below.
+- Whenever an interactive visual would make an answer easier to understand,
+  evaluate, explore, or approve, provide one without waiting for me to ask.
+  Keep simple answers in chat and honor any format I request.
+- Default to an interactive HTML artifact for PRDs and reviews where I need to
+  decide how a product, feature, or business rule should work.
+- For any HTML artifact about a specific app, follow its design system and
+  colors across inline, standalone, and Folio views. Keep the product UI
+  independent of the host theme and distinguish review controls from app controls.
 - HTML review artifacts use `html-artifact` and `preserve-html-artifact` by
   default. My standing Folio workflow authorizes uploading new artifacts and
   syncing completed revisions as private Previews. Keep one stable URL per

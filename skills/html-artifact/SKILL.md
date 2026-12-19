@@ -1,6 +1,6 @@
 ---
 name: html-artifact
-description: Create readable, portable HTML artifacts for implementation plans, design explorations, code explainers, and reviews, then synchronize them to Folio for hosted delivery. Use when the user asks for an HTML plan or artifact, or a visual document with diagrams and mockups. Honor explicit local-only requests. Do not replace requested Markdown, build a production app, or deploy a separate site merely to deliver a document.
+description: Create portable HTML artifacts for plans, design explorations, code explainers, and reviews. Use by default for PRDs and reviews of how a product, feature, or business rule should work. Match the app’s design system. Also use for requested HTML artifacts or visual documents with diagrams and mockups. Sync to Folio unless local-only. Honor requested formats. Do not build or deploy a production app to deliver a document.
 ---
 
 # HTML Artifact
@@ -34,6 +34,28 @@ For implementation planning, cover what the reader needs to decide and what a la
 
 Scale these elements to the task rather than forcing every heading. Label mockups and proposed snippets clearly. Never imply a prototype is connected to a real backend. Keep the plan actionable as text so another agent can read the HTML source and recover the decisions without operating the UI. Planning alone does not authorize implementation.
 
+## Product decisions and app styling
+
+For an interactive PRD, explain the goal in plain language. Let the reader try
+the relevant journey, vary a meaningful scenario, see the consequences, and
+approve or request changes. Connect decisions to acceptance checks and available
+evidence with stable IDs. Label simulations and missing evidence. Reopen changed
+decisions and flag affected results for rechecking. Scale the flow to the task.
+
+For any artifact about an existing app, inspect the relevant screens, design
+tokens, and shared components first. Match the app’s colors, typography, spacing,
+icons, components, states, and responsive behavior. Recreate customer-facing
+flows faithfully. Keep review controls visually distinct and on brand. If
+references are incomplete, identify approximations. For a new app without a
+design system, establish a visual direction before building the prototype.
+
+Scope product styles inside the artifact so T3 Code or another host cannot
+recolor the app or change its typography. Use the app’s own theme modes across
+inline, standalone, and Folio views. Respect the host’s outer frame. If inline
+constraints prevent a faithful match, use the standalone or Folio view as the
+visual reference and explain the difference. Compare the result with the app
+at representative desktop and phone widths.
+
 ## Build the document
 
 Prefer self-contained HTML with inline CSS, inline SVG, and only the JavaScript needed for useful interactions. Avoid external fonts, CDNs, and runtime fetches by default so the file remains portable. Use relative paths when supporting assets are necessary.
@@ -57,8 +79,8 @@ that suit the content; avoid a wall of dense tables or unstyled browser defaults
 - Use visual emphasis to guide decisions: a brief lead, clear evidence/status
   labels, and relevant diagrams or screenshots. Do not add decorative metrics,
   gradients, repeated cards or controls just to make a report seem sophisticated.
-- Match the host's light/dark theme for inline delivery. For portable pages,
-  provide a coherent light/dark palette without requiring a network request.
+- For artifacts without an app design system or chosen visual direction, match
+  the host theme inline and provide a portable light/dark palette offline.
 
 When the native inline renderer requires a transparent background and zero outer
 padding, keep that outer frame flush and put breathing room inside the content
