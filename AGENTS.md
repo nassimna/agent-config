@@ -27,14 +27,8 @@ every agent tool; use the current tool's actual capabilities.
 
 - Know what each tool call should resolve. Reuse earlier evidence until the
   relevant code or state changes; refresh live state before acting on it.
-- Use `playwright-extension` when I say “my Chrome” or a task needs my
-  signed-in browser. Keep automated tests and routine browser validation in
-  an isolated browser with `agent-browser` unless I explicitly ask otherwise.
-- Let `playwright-extension` name Chrome tab groups after the T3 thread title.
-  Use the working folder name when the title is unavailable.
-- When finished, close only the browser tabs you opened for the task. Leave
-  a tab open if I asked you to keep it open or I need to review or do
-  something there.
+- Use `my-chrome` for “my Chrome” or signed-in browsing. Otherwise use
+  isolated `agent-browser` for automated tests and routine UI validation.
 - Run test apps and automation in the background or on an isolated display,
   muted, unless I ask for a demonstration.
 
