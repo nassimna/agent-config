@@ -3,8 +3,7 @@ name: design
 description: >-
   Design rules and methods for any UI work: building or changing screens and components,
   proposing design samples or directions, building marketing or company websites, and
-  critiquing an existing design. Use whenever a task creates, changes, or reviews UI;
-  ui-ux-loop owns repeated journey evaluations.
+  critiquing an existing design. Use whenever a task creates, changes, or reviews UI.
 hooks:
   Stop:
     - hooks:
@@ -32,6 +31,9 @@ where they conflict. Pass this skill to workers doing UI work.
   screens compact and readable; give marketing content room.
 - Align comparable headings, values, fields, and actions; check long labels and
   uneven content so wrapping doesn't misalign actions.
+- Before showing a changed app screen, compare it with the closest existing
+  screen, in Arabic when the app supports it: borders, spacing, components, and
+  card contents. Fix what doesn't match.
 - Keep nearby controls steady through wrapping and hover, focus, selection,
   loading, and active states. Use motion only to clarify feedback or transitions.
 

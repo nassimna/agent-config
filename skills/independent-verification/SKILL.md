@@ -37,9 +37,9 @@ skill if available; do not replace the user's feature map or browser tooling.
 - Reproduce suspected defects with a command or concrete user sequence and
   compare observed versus required output. Source-only concerns remain labeled
   concerns rather than reproduced bugs. No findings is a valid result.
-- Add or update relevant tests and run focused checks; respect explicit task
-  restrictions. Use safe temporary
-  probes when sufficient; never inject defects into shared data.
+- Run focused checks and report missing test coverage; don't edit the project's
+  code or tests. Respect explicit task restrictions. Use safe temporary probes
+  when sufficient; never inject defects into shared data.
 
 ## Validity and handoff
 Bind each result to its revision/diff, build if known, relevant base/dependencies,

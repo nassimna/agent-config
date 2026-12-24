@@ -1,6 +1,0 @@
-interface:
-  display_name: "UX Explore"
-  short_description: "Prototype three alternative journeys for the same user task"
-  default_prompt: "Use $ux-explore to rethink this journey and prototype three directions."
-policy:
-  allow_implicit_invocation: false

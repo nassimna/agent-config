@@ -8,14 +8,15 @@ every agent tool; use the current tool's actual capabilities.
 ## Scope and authorization
 
 - Questions, reviews, audits, and diagnosis are read-only unless I ask for
-  changes or invoke a skill that makes them, such as `council`. Verify changes
-  you implement.
+  changes or invoke a skill that makes them. Verify changes you implement.
 - Take exact labels, named tools, included files, exclusions, and "only"
   literally. Preserve unrelated work; report unrelated problems separately.
 - Keep going when a step doesn't need me. Stop only when you are blocked on my
   input, the decision is genuinely mine, or the next action is destructive
   (deleting data, force-pushing, changing shared or customer state). Otherwise
   take the conventional default and say which one you chose.
+- My explicit request is the approval for the steps it needs. Don't ask again
+  unless the target is unclear or the loss is bigger than I described.
 
 ## Working style
 
@@ -25,10 +26,13 @@ every agent tool; use the current tool's actual capabilities.
 
 ## Efficiency
 
-- Know what each tool call should resolve. Reuse earlier evidence until the
-  relevant code or state changes; refresh live state before acting on it.
+- Reuse earlier evidence until the relevant code or state changes; refresh live
+  state before acting on it.
 - Use `my-chrome` for “my Chrome” or signed-in browsing. Otherwise use
   isolated `agent-browser` for automated tests and routine UI validation.
+- When T3's own tools can't do the job, treat this as my explicit request to run
+  a T3 agent on my linked MacBook for its signed-in Chrome, and to use the GitHub
+  CLI (`gh`) for PRs and checks.
 - Run test apps and automation in the background or on an isolated display,
   muted, unless I ask for a demonstration.
 
@@ -64,16 +68,15 @@ every agent tool; use the current tool's actual capabilities.
 ## Shared machine
 
 - Reuse my shared service containers (Postgres, Redis, etc.); start stopped
-  ones and create or recreate containers the task needs. Never reset or flush a
-  shared service or touch another project's data; preserve volumes and config.
+  ones and create or recreate containers the task needs.
 - Start dev and test servers when needed without asking. Reuse a compatible one
   for the worktree or pick a free port, and track its process group and port.
 - Verify the actual datastore and process targets before testing or cleanup.
   Clean up only what the task created, with explicit, recoverable commands;
-  never broadly prune, never stop another task's server or the agent host
-  (T3 Code). Before handoff, also on failure, stop task servers and confirm
-  their ports are free. Leave one running only when I ask for a preview, with
-  its URL and stop command. Apply the same limits to commands you recommend.
+  never stop another task's server or the agent host (T3 Code). Before handoff,
+  also on failure, stop task servers and confirm their ports are free. Leave one
+  running only when I ask for a preview, with its URL and stop command. Apply
+  the same limits to commands you recommend.
 - Before handoff, including after failure, save the evidence needed for review.
   Once no process or ongoing task needs them, remove reproducible temporary
   files you created, including build intermediates and disposable installs.
@@ -82,7 +85,10 @@ every agent tool; use the current tool's actual capabilities.
 - Reuse matching dependency installs and caches. Don't run duplicate dev stacks
   or heavy repo-wide commands in parallel; check memory first. Keep worktrees,
   installs, and build outputs off `/tmp` and other RAM-backed storage.
-- On this workstation, save finished recordings and large exports under
+- On the Linux PC, make temporary project copies with `git worktree
+  add` under `/run/media/nassimna/1TB-HDD/Agent/worktrees/<project>/`, never as
+  clones or elsewhere, and run pnpm as `~/.local/bin/pnpm`.
+- On the Linux PC, save finished recordings and large exports under
   `/run/media/nassimna/1TB-HDD/t3-artifacts/<project-or-task>/` when the HDD
   is mounted, unless the task specifies a destination.
 - Give each shared resource and each install, build, or deploy schedule one
@@ -103,11 +109,6 @@ every agent tool; use the current tool's actual capabilities.
 - Whenever an interactive visual would make an answer easier to understand,
   evaluate, explore, or approve, provide one without waiting for me to ask.
   Keep simple answers in chat and honor any format I request.
-- Default to an interactive HTML artifact for PRDs and reviews where I need to
-  decide how a product, feature, or business rule should work.
-- For any HTML artifact about a specific app, follow its design system and
-  colors across inline, standalone, and Folio views. Keep the product UI
-  independent of the host theme and distinguish review controls from app controls.
 - Make proof viewable in chat: native images or verified remote links, not
   host-local paths alone. Never embed private GitHub attachment URLs or make
   private evidence public. If a preview fails, try another method.
@@ -139,5 +140,8 @@ Examples:
 - **File PR**: use the `file-pr` skill.
 - **Babysit PR**: monitor checks and reviews to the requested end state;
   validate bot findings and prevent scope creep.
+- **Ship**: use `file-pr`, then `babysit-pr`, then merge into the project's
+  working branch, the one its open PRs target. If that merge deploys to
+  production, stop before merging unless I said production.
 - **Live verify**: test the deployed, authenticated, provider-backed, or real
   device path.
