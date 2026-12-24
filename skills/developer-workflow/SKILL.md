@@ -26,9 +26,8 @@ read [verification and handoff](references/verification-and-handoff.md).
 ## Validate
 
 Run the smallest check that can prove the changed behavior works. A focused
-test or an isolated probe can cover an internal change. For UI changes, exercise
-the affected interaction in the actual app, using agent-browser for web. Inspect
-screenshots of the changed state at relevant viewports.
+test or an isolated probe can cover an internal change. When the change needs
+proof from the running app, as every UI change does, use `verify`.
 
 Start at the nearest normal entry point that exercises the change. Include
 surrounding steps only when they can expose a regression from the change or the

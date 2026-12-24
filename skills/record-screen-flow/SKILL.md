@@ -21,6 +21,7 @@ For browser and app demos, use an isolated background display with its own brows
 1. Determine what the viewer should see and where the artifact belongs. Follow the current workspace's artifact rules and pass an explicit absolute `.mp4` output path.
 2. Select the isolated capture environment first, then run `scripts/record-screen-flow probe` against that display. A Wayland user desktop does not rule out an available isolated X11 display. If the selected capture environment is unsupported or lacks a dependency, report the specific blocker.
 3. Prepare and dry-run the flow before recording. Put the app in its intended starting state and remove unrelated windows, banners, and notifications from the isolated capture surface.
+   - Before a long recording, check a short sample for one visible cursor, a page transition, and synced narration when requested.
    - Capture a real headed browser on the isolated display, or use a permitted browser-native recorder after a short test proves that its exported video preserves the visible cursor, smooth motion, and the requested frame rate.
 4. Capture the smallest useful surface: `active-window` for one app, `primary` for one monitor, `desktop` for all monitors, or an exact `--region` when needed.
 5. Start recording before performing the requested browser or desktop flow. Audio stays off unless the user requests `system` or `mic` audio.

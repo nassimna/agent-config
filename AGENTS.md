@@ -48,18 +48,18 @@ every agent tool; use the current tool's actual capabilities.
   when the change or project requires it. Never weaken assertions or CI gates
   to hide a regression. Keep temporary scripts and artifacts out of commits.
   Report unrelated failures without investigating them.
-- Exercise the affected journey in the actual app from its normal entry point,
-  including relevant loading, empty, error, and language states. Before
-  repeating a UI pattern across screens, verify one. Before a long recording,
-  check a short sample for one visible cursor, a page transition, and synced
-  narration when requested.
+- Stop when what I asked for works and its checks pass. Don't add edge cases or
+  review rounds I didn't ask for; list other risks in one line each. Security
+  problems and possible data loss still need fixing or raising.
+- Try the changed flow in the actual app from its normal entry point. Test
+  loading, empty, and error states only when the change affects them, and Arabic
+  when the app has it. Before repeating a UI pattern across screens, verify one.
 - Use `independent-verification` for requested independent checks and for
   consequential changes such as tenant or authorization boundaries, destructive
   migrations, and payment or retry state. A different agent verifies; its
   verdict does not authorize publishing. Keep routine clear fixes lightweight.
-- Use `enforce-lessons` when the same evidenced mistake recurs, and
-  `evaluate-agent-skills` for requested skill evaluations or before relying on a
-  substantial new or changed skill.
+- Commits and PRs must read as my own work: no agent wording, footers, or
+  co-author lines.
 - Research: cite sources with links and dates, say where you looked, and mark
   unverified or recalled claims.
 - When writing or editing these instructions or skills, follow
@@ -91,8 +91,8 @@ every agent tool; use the current tool's actual capabilities.
 - On the Linux PC, save finished recordings and large exports under
   `/run/media/nassimna/1TB-HDD/t3-artifacts/<project-or-task>/` when the HDD
   is mounted, unless the task specifies a destination.
-- Give each shared resource and each install, build, or deploy schedule one
-  owner. `developer-workflow`'s environment gate has the detailed steps.
+- Don't let two agents install, build, or deploy the same project at once.
+  `developer-workflow`'s environment gate has the detailed steps.
 
 ## How to communicate with me
 
